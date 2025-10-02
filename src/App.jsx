@@ -12,7 +12,7 @@ export default function App() {
   const [speed, setSpeed] = useState(5); // velocidad inicial
   const [score, setScore] = useState(0); // puntaje
 
-  // Movimiento del jugador con flechas
+  // Movimiento del jugador con flechas (PC)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (gameOver || win) return;
@@ -37,7 +37,7 @@ export default function App() {
           return { ...car, y: newY };
         })
       );
-      setScore((prev) => prev + 1); // sumar puntos mientras juegas
+      setScore((prev) => prev + 1);
     }, 100);
 
     return () => clearInterval(interval);
@@ -48,8 +48,8 @@ export default function App() {
     if (gameOver || win) return;
 
     const interval = setInterval(() => {
-      setSpeed((prev) => Math.min(prev + 1, 25)); // velocidad máxima 25
-    }, 3000); // cada 3 segundos aumenta
+      setSpeed((prev) => Math.min(prev + 1, 25));
+    }, 3000);
     return () => clearInterval(interval);
   }, [gameOver, win]);
 
@@ -132,9 +132,50 @@ export default function App() {
             fontSize: "30px",
             fontWeight: "bold",
             color: "white",
+            textAlign: "center",
           }}
         >
           🚨 GAME OVER <br /> Puntos: {score}
+        </div>
+      )}
+
+      {/* Botones de control táctil (para celular) */}
+      {!gameOver && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: "10px",
+            width: "100%",
+            display: "flex",
+            justifyContent: "space-around",
+          }}
+        >
+          <button
+            onClick={() => setPlayerX((prev) => Math.max(prev - 20, 0))}
+            style={{
+              width: "80px",
+              height: "60px",
+              fontSize: "30px",
+              borderRadius: "10px",
+              border: "2px solid black",
+              background: "#eee",
+            }}
+          >
+            ⬅️
+          </button>
+          <button
+            onClick={() => setPlayerX((prev) => Math.min(prev + 20, 300))}
+            style={{
+              width: "80px",
+              height: "60px",
+              fontSize: "30px",
+              borderRadius: "10px",
+              border: "2px solid black",
+              background: "#eee",
+            }}
+          >
+            ➡️
+          </button>
         </div>
       )}
     </div>
